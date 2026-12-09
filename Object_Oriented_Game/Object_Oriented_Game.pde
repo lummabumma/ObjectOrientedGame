@@ -1,14 +1,18 @@
-Fish[] fishList = new Fish[3]; //array of fish objects
+boolean playing = true;
+int caught = 0;
+float hookY = 200;
+
+Fish[] fishList = new Fish[5]; //array of fish objects
 
 void setup() {
   size(400, 400);
-  background(167, 193, 255);
-  for (int i = 0; i < 3; i++) { 
+  for (int i = 0; i < 5; i++) { 
     fishList[i] = new Fish(30, 15);
   }
 }
 
 void draw() {
+  background(167, 193, 255);
   fill(88, 58, 27); //fishing rod
   rect(231, 50, 5, 65); 
   
@@ -28,7 +32,7 @@ void draw() {
   rect(0, 150, 400, 400); //ocean
   fill(255);
   
-  float hookY = constrain(mouseY, 155, height - 20); //fishing line 
+  hookY = constrain(mouseY, 155, height - 20); //fishing line 
   stroke(255);
   strokeWeight(2);
   line(233, 50, 245, 80);   
@@ -39,12 +43,35 @@ void draw() {
   ellipse(245, hookY, 10, 10);   
   
   for (int i = 0; i < fishList.length; i++) { //displaying and moving fish
-    fishList[i].move();
+   if (playing) fishList[i].move(); //only moves fish while game is active
     fishList[i].display();
 
-    if (dist(fishList[i].position.x, fishList[i].position.y, 245, hookY) < 20) { //resetting caught fish
-      fishList[i].position.x = -50;
+    if (dist(fishList[i].position.x, fishList[i].position.y, 245, hookY) < 20) { //checking if fish are caught
+      fishList[i].position.x = -50; //resetting caught fish
       fishList[i].position.y = random(160, height - 50);
+      caught++; //incrementing counter per fish caught
+    } 
+    if (fishList[i].position.x > width + 50) playing = false; //fish escapes game ends
+    if (caught == 15) playing = false; //caught 10 fish game ends
+  }
+   if (!playing) { //win/lose condition texts
+    fill(0, 200); //filter to see text better
+    rect(0, 0, width, height);
+    fill(255);
+    textSize(28);
+    textAlign(CENTER);
+    if (caught == 15) text("You Caught 15 fish!", width/2, height/2 - 10); //if you catch 15 fish you win!
+    else text("Game Over", width/2, height/2 - 10); //if a fish escapes you lose!
+    textSize(16);
+    text("Press R to restart", width/2, height/2 + 20); //press R to restart text
+  }
+}  
+void keyPressed() { //when you press R restart the game
+  if (key == 'r') {
+    playing = true;
+    caught = 0;
+    for (int i = 0; i < fishList.length; i++) {
+      fishList[i] = new Fish(30, 15);
+      }    
     }
   }
-}
