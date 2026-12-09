@@ -57,7 +57,7 @@ void draw() {
       caught++; //incrementing counter per fish caught
     } 
     if (fishList[i].position.x > width + 50) playing = false; //if fish escapes game ends
-    if (caught == 30) playing = false; //caught 30 fish game ends
+    if (caught == 25) playing = false; //caught 25 fish game ends
   }
    if (!playing) { //win/lose condition texts
     fill(0, 200); //filter to see text better
@@ -65,7 +65,7 @@ void draw() {
     fill(255);
     textSize(28);
     textAlign(CENTER);
-    if (caught == 30) text("You Caught 30 fish!", width/2, height/2 - 10); //if you catch 15 fish you win!
+    if (caught == 25) text("You Caught 25 fish!", width/2, height/2 - 10); //if you catch 15 fish you win!
     else text("A Fish Escaped!", width/2, height/2 - 10); //if a fish escapes you lose!
   }
 }  
