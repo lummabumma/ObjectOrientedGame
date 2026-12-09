@@ -1,13 +1,16 @@
+Fish[] fishList = new Fish[3]; //array of fish objects
+
 void setup() {
   size(400, 400);
   background(167, 193, 255);
-  
+  for (int i = 0; i < 3; i++) { 
+    fishList[i] = new Fish(30, 15);
+  }
 }
 
 void draw() {
-  
-  fill(88, 58, 27);
-  rect(231, 50, 5, 65); //fishing rod
+  fill(88, 58, 27); //fishing rod
+  rect(231, 50, 5, 65); 
   
   fill(200);
   strokeWeight(3);
@@ -35,4 +38,13 @@ void draw() {
   fill(185, 39, 39);
   ellipse(245, hookY, 10, 10);   
   
+  for (int i = 0; i < fishList.length; i++) { //displaying and moving fish
+    fishList[i].move();
+    fishList[i].display();
+
+    if (dist(fishList[i].position.x, fishList[i].position.y, 245, hookY) < 20) { //resetting caught fish
+      fishList[i].position.x = -50;
+      fishList[i].position.y = random(160, height - 50);
+    }
+  }
 }
