@@ -13,7 +13,7 @@ void update() {
 }
 void display() {
   if (sunY < height/2) {
-    background(167, 193, 255); //daytime
+    background(92, 123, 183); //daytime
   } else {
     background(10, 10, 40); //nighttime
 }
