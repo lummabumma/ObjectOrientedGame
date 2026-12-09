@@ -62,12 +62,10 @@ void draw() {
     textAlign(CENTER);
     if (caught == 15) text("You Caught 15 fish!", width/2, height/2 - 10); //if you catch 15 fish you win!
     else text("Game Over", width/2, height/2 - 10); //if a fish escapes you lose!
-    textSize(16);
-    text("Press R to restart", width/2, height/2 + 20); //press R to restart text
   }
 }  
-void keyPressed() { //when you press R restart the game
-  if (key == 'r') {
+void keyPressed() { //when you press any key restart the game
+  if (!playing) {
     playing = true;
     caught = 0;
     for (int i = 0; i < fishList.length; i++) {
