@@ -11,11 +11,11 @@ class Fish {
     position = new PVector(-50, random(160, height - 50)); //fish start off screen
     velocity = new PVector(random(1, 2), 0); 
     acceleration = new PVector(0.01, 0.01);
-  }
+ }
   
   void move() { 
     position.add(velocity); //moving the fish
-  }
+ }
   
   void display() {
     fill(47, 89, 193); //fish bodies

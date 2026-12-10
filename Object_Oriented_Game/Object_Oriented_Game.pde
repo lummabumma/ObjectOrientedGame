@@ -47,26 +47,26 @@ void draw() {
   fill(185, 39, 39);
   ellipse(245, hookY, 10, 10);   
   
-  for (int i = 0; i < fishList.length; i++) { //displaying and moving fish
-   if (playing) fishList[i].move(); //only moves fish while game is active
+for (int i = 0; i < fishList.length; i++) { //displaying and moving fish
+  if (playing) fishList[i].move(); //only moves fish while game is active
     fishList[i].display();
 
-    if (dist(fishList[i].position.x, fishList[i].position.y, 245, hookY) < 20) { //checking if fish are caught
+  if (dist(fishList[i].position.x, fishList[i].position.y, 245, hookY) < 20) { //checking if fish are caught
       fishList[i].position.x = -50; //resetting caught fish
       fishList[i].position.y = random(160, height - 50);
       caught++; //incrementing counter per fish caught
     } 
-    if (fishList[i].position.x > width + 50) playing = false; //if fish escapes game ends
-    if (caught == 25) playing = false; //caught 25 fish game ends
+  if (fishList[i].position.x > width + 50) playing = false; //if fish escapes game ends
+  if (caught == 25) playing = false; //caught 25 fish game ends
   }
-   if (!playing) { //win/lose condition texts
+  if (!playing) { //win/lose condition texts
     fill(0, 200); //filter to see text better
     rect(0, 0, width, height);
     fill(255);
     textSize(28);
     textAlign(CENTER);
-    if (caught == 25) text("You Caught 25 fish!", width/2, height/2 - 10); //if you catch 15 fish you win!
-    else text("A Fish Escaped!", width/2, height/2 - 10); //if a fish escapes you lose!
+   if (caught == 25) text("You Caught 25 fish!", width/2, height/2 - 10); //if you catch 15 fish you win!
+   else text("A Fish Escaped!", width/2, height/2 - 10); //if a fish escapes you lose!
   }
 }  
 
@@ -74,7 +74,7 @@ void keyPressed() { //when you press any key restart the game
   if (!playing) {
     playing = true;
     caught = 0;
-    for (int i = 0; i < fishList.length; i++) {
+   for (int i = 0; i < fishList.length; i++) {
       fishList[i] = new Fish(30, 15);
       }
     time.reset(); 
